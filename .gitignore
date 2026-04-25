@@ -1,0 +1,5 @@
+node_modules/
+package*.json
+*.md
+server.js
+test*.js

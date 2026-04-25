@@ -1,0 +1,899 @@
+https://gitee.com/zh_CN/personal-homepage-from-gitee-desktop/releases<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO优化 -->
+    <title>洛克王国精灵百科_洛克王国精灵图鉴_PVP配置推荐</title>
+    <meta name="description" content="洛克王国精灵百科是粉丝自制的攻略站，提供全精灵数据查询、PVP/PVE配置推荐。支持花名搜索，快速查找强力精灵。">
+    <meta name="keywords" content="洛克王国精灵百科,洛克王国攻略,洛克王国PVP,洛克王国精灵种族值">
+    <meta name="robots" content="index, follow">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            background-color: #f8f9fa;
+            font-size: 14px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        
+        .search-section {
+            text-align: center;
+            padding: 24px 0;
+        }
+        
+        .search-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .search-subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px 44px 10px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        .search-input:focus {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+        
+        .search-button {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            display: none;
+        }
+        
+        .filter-section.active {
+            display: block;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .filter-item label {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .filter-item select {
+            padding: 4px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .filter-reset {
+            padding: 4px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .hot-pokemon {
+            margin-top: 16px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e74c3c;
+            display: inline-block;
+        }
+        
+        .pokemon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        
+        .pokemon-card {
+            background: white;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e8e8e8;
+        }
+        
+        .pokemon-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #e74c3c;
+        }
+        
+        .pokemon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .pokemon-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .pokemon-no {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .pokemon-nickname {
+            font-size: 12px;
+            color: #e74c3c;
+            margin-top: 2px;
+        }
+        
+        .pokemon-attributes {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .attribute-tag {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: white;
+        }
+        
+        .attribute-fire { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .attribute-water { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .attribute-grass { background: linear-gradient(135deg, #27ae60, #229954); }
+        .attribute-electric { background: linear-gradient(135deg, #f39c12, #d68910); }
+        .attribute-normal { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+        .attribute-ground { background: linear-gradient(135deg, #8b4513, #654321); }
+        .attribute-poison { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .attribute-dark { background: linear-gradient(135deg, #2c3e50, #1a252f); }
+        .attribute-ghost { background: linear-gradient(135deg, #34495e, #2c3e50); }
+        .attribute-light { background: linear-gradient(135deg, #f1c40f, #d4ac0d); }
+        .attribute-dragon { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        
+        .tier-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .tier-T0 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .tier-T1 { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .tier-T2 { background: linear-gradient(135deg, #f1c40f, #d4ac0d); color: #333; }
+        .tier-T3 { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .tier-T4 { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+        
+        .race-value-bar {
+            margin-top: 6px;
+        }
+        
+        .race-value-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3px;
+            font-size: 11px;
+        }
+        
+        .race-value-label {
+            width: 32px;
+            color: #888;
+            font-size: 10px;
+        }
+        
+        .race-value-container {
+            flex: 1;
+            height: 5px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            margin: 0 6px;
+        }
+        
+        .race-value-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        .race-value-hp .race-value-fill { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+        .race-value-attack .race-value-fill { background: linear-gradient(90deg, #e67e22, #d35400); }
+        .race-value-spattack .race-value-fill { background: linear-gradient(90deg, #9b59b6, #8e44ad); }
+        .race-value-defense .race-value-fill { background: linear-gradient(90deg, #3498db, #2980b9); }
+        .race-value-speed .race-value-fill { background: linear-gradient(90deg, #f1c40f, #d4ac0d); }
+        
+        .race-value-number {
+            width: 24px;
+            text-align: right;
+            color: #333;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        .search-results {
+            margin-top: 16px;
+            display: none;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .results-count {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 95%;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .detail-no {
+            font-size: 13px;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .detail-nickname {
+            font-size: 14px;
+            color: #e74c3c;
+            margin-top: 4px;
+        }
+        
+        .detail-section {
+            margin-bottom: 16px;
+        }
+        
+        .detail-section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .detail-section-title::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 8px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        .info-card-title {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        
+        .info-card-value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .build-card {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .build-card-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .build-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+        
+        .build-label {
+            width: 60px;
+            color: #888;
+        }
+        
+        .build-value {
+            color: #333;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .skill-tag {
+            padding: 3px 8px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 16px;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            margin-top: 24px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .pokemon-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10px auto;
+                padding: 16px;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">L</div>
+            <span>洛克王国精灵百科</span>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="search-section">
+            <h1 class="search-title">🔍 洛克王国精灵百科</h1>
+            <p class="search-subtitle">粉丝自制攻略站 · 支持花名搜索（如：火神、松鼠、骨龙）</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索精灵名称或花名（如：火神、独角兽）...">
+                <button class="search-button" onclick="searchPokemon()">🔍</button>
+            </div>
+        </div>
+        
+        <div class="filter-section" id="filterSection">
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>等级：</label>
+                    <select id="filterTier" onchange="applyFilters()">
+                        <option value="">全部</option>
+                        <option value="T0">T0</option>
+                        <option value="T1">T1</option>
+                        <option value="T2">T2</option>
+                        <option value="T3">T3</option>
+                        <option value="T4">T4</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>属性：</label>
+                    <select id="filterAttribute" onchange="applyFilters()">
+                        <option value="">全部</option>
+                        <option value="火">火</option>
+                        <option value="水">水</option>
+                        <option value="草">草</option>
+                        <option value="电">电</option>
+                        <option value="光">光</option>
+                        <option value="恶">恶</option>
+                        <option value="龙">龙</option>
+                        <option value="幽">幽</option>
+                    </select>
+                </div>
+                <button class="filter-reset" onclick="resetFilters()">重置</button>
+            </div>
+        </div>
+        
+        <div class="search-results" id="searchResults">
+            <div class="results-count" id="resultsCount"></div>
+            <div class="pokemon-grid" id="resultsGrid"></div>
+        </div>
+        
+        <div class="hot-pokemon" id="hotPokemon">
+            <h2 class="section-title">🔥 热门精灵</h2>
+            <div class="pokemon-grid" id="hotPokemonGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">⏳</div>
+                    <p>加载中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="detailModal" class="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+    
+    <div class="footer">
+        <p>洛克王国精灵百科 · 粉丝自制攻略站 · 仅供学习交流</p>
+        <p>© 2024-2026 LocoWiki. All rights reserved.</p>
+    </div>
+    
+    <script>
+        let allPokemon = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPokemon();
+            
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchPokemon();
+                }
+            });
+        });
+        
+        async function loadPokemon() {
+            try {
+                const response = await fetch('./data/pokemon.json');
+                const data1 = await response.json();
+                
+                let data2 = [];
+                try {
+                    const response2 = await fetch('./data/pokemon_extra.json');
+                    data2 = await response2.json();
+                } catch(e) {}
+                
+                allPokemon = [...data1, ...data2];
+                displayHotPokemon();
+            } catch (error) {
+                console.error('加载失败:', error);
+                document.getElementById('hotPokemonGrid').innerHTML = '<div class="empty-state"><p>加载失败，请刷新重试</p></div>';
+            }
+        }
+        
+        function displayHotPokemon() {
+            const grid = document.getElementById('hotPokemonGrid');
+            
+            const hotPokemon = allPokemon
+                .sort((a, b) => {
+                    const tierOrder = { 'T0': 0, 'T1': 1, 'T2': 2, 'T3': 3, 'T4': 4 };
+                    return tierOrder[a.tier] - tierOrder[b.tier];
+                })
+                .slice(0, 20);
+            
+            grid.innerHTML = hotPokemon.map(pokemon => createPokemonCard(pokemon)).join('');
+        }
+        
+        function createPokemonCard(pokemon) {
+            const attributesHTML = pokemon.attributes.map(attr => 
+                `<span class="attribute-tag attribute-${getAttributeClass(attr)}">${attr}</span>`
+            ).join('');
+            
+            const nicknameHTML = pokemon.nickname ? 
+                `<div class="pokemon-nickname">花名：${pokemon.nickname}</div>` : '';
+            
+            const raceValues = pokemon.raceValues;
+            
+            return `
+                <div class="pokemon-card" onclick="showDetail(${pokemon.id})">
+                    <div class="pokemon-header">
+                        <div>
+                            <div class="pokemon-name">${pokemon.name}</div>
+                            <div class="pokemon-no">${pokemon.no}</div>
+                            ${nicknameHTML}
+                        </div>
+                        <span class="tier-badge tier-${pokemon.tier}">${pokemon.tier}</span>
+                    </div>
+                    <div class="pokemon-attributes">
+                        ${attributesHTML}
+                    </div>
+                    <div class="race-value-bar">
+                        <div class="race-value-item race-value-hp">
+                            <span class="race-value-label">HP</span>
+                            <div class="race-value-container">
+                                <div class="race-value-fill" style="width: ${(raceValues.hp / 150) * 100}%"></div>
+                            </div>
+                            <span class="race-value-number">${raceValues.hp}</span>
+                        </div>
+                        <div class="race-value-item race-value-attack">
+                            <span class="race-value-label">物攻</span>
+                            <div class="race-value-container">
+                                <div class="race-value-fill" style="width: ${(raceValues.attack / 150) * 100}%"></div>
+                            </div>
+                            <span class="race-value-number">${raceValues.attack}</span>
+                        </div>
+                        <div class="race-value-item race-value-spattack">
+                            <span class="race-value-label">魔攻</span>
+                            <div class="race-value-container">
+                                <div class="race-value-fill" style="width: ${(raceValues.spAttack / 150) * 100}%"></div>
+                            </div>
+                            <span class="race-value-number">${raceValues.spAttack}</span>
+                        </div>
+                        <div class="race-value-item race-value-defense">
+                            <span class="race-value-label">速度</span>
+                            <div class="race-value-container">
+                                <div class="race-value-fill" style="width: ${(raceValues.speed / 150) * 100}%"></div>
+                            </div>
+                            <span class="race-value-number">${raceValues.speed}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getAttributeClass(attr) {
+            const mapping = {
+                '火': 'fire', '水': 'water', '草': 'grass', '电': 'electric',
+                '光': 'light', '暗': 'dark', '恶': 'dark', '幽': 'ghost',
+                '地': 'ground', '龙': 'dragon', '普通': 'normal', '毒': 'poison'
+            };
+            return mapping[attr] || 'normal';
+        }
+        
+        function searchPokemon() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (query) {
+                document.getElementById('filterSection').classList.add('active');
+                document.getElementById('hotPokemon').style.display = 'none';
+                document.getElementById('searchResults').classList.add('active');
+                applyFilters();
+            } else {
+                resetFilters();
+            }
+        }
+        
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const tier = document.getElementById('filterTier').value;
+            const attribute = document.getElementById('filterAttribute').value;
+            
+            let filtered = allPokemon;
+            
+            if (query) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(query) ||
+                    (p.nickname && p.nickname.toLowerCase().includes(query)) ||
+                    p.attributes.some(a => a.toLowerCase().includes(query))
+                );
+            }
+            
+            if (tier) {
+                filtered = filtered.filter(p => p.tier === tier);
+            }
+            
+            if (attribute) {
+                filtered = filtered.filter(p => p.attributes.includes(attribute));
+            }
+            
+            displaySearchResults(filtered);
+        }
+        
+        function displaySearchResults(results) {
+            const grid = document.getElementById('resultsGrid');
+            const countEl = document.getElementById('resultsCount');
+            
+            countEl.textContent = `共 ${results.length} 只精灵`;
+            
+            if (results.length === 0) {
+                grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;"><div class="empty-icon">🔍</div><p>未找到匹配的精灵</p></div>';
+                return;
+            }
+            
+            grid.innerHTML = results.map(pokemon => createPokemonCard(pokemon)).join('');
+        }
+        
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterTier').value = '';
+            document.getElementById('filterAttribute').value = '';
+            document.getElementById('filterSection').classList.remove('active');
+            document.getElementById('hotPokemon').style.display = 'block';
+            document.getElementById('searchResults').classList.remove('active');
+        }
+        
+        function showDetail(id) {
+            const pokemon = allPokemon.find(p => p.id === id);
+            if (!pokemon) return;
+            
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            
+            const attributesHTML = pokemon.attributes.map(attr => 
+                `<span class="attribute-tag attribute-${getAttributeClass(attr)}">${attr}</span>`
+            ).join('');
+            
+            const nicknameHTML = pokemon.nickname ? 
+                `<div class="detail-nickname">花名：${pokemon.nickname}</div>` : '';
+            
+            content.innerHTML = `
+                <span class="modal-close" onclick="closeDetail()">×</span>
+                
+                <div class="detail-header">
+                    <div>
+                        <h1 class="detail-title">${pokemon.name}</h1>
+                        <div class="detail-no">${pokemon.no}</div>
+                        ${nicknameHTML}
+                        <div style="margin-top: 8px;">
+                            ${attributesHTML}
+                        </div>
+                    </div>
+                    <span class="tier-badge tier-${pokemon.tier}">${pokemon.tier}</span>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="detail-section-title">基础信息</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-card-title">特性</div>
+                            <div class="info-card-value">${pokemon.feature}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">特性效果</div>
+                            <div class="info-card-value" style="font-size:12px">${pokemon.featureDesc}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">种族值</div>
+                            <div class="info-card-value">${pokemon.raceValues.total}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">捕捉地点</div>
+                            <div class="info-card-value">${pokemon.location?.area || '未知'}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="detail-section-title">种族值</h3>
+                    <div class="info-grid">
+                        <div class="info-card"><div class="info-card-title">HP</div><div class="info-card-value">${pokemon.raceValues.hp}</div></div>
+                        <div class="info-card"><div class="info-card-title">物攻</div><div class="info-card-value">${pokemon.raceValues.attack}</div></div>
+                        <div class="info-card"><div class="info-card-title">魔攻</div><div class="info-card-value">${pokemon.raceValues.spAttack}</div></div>
+                        <div class="info-card"><div class="info-card-title">物防</div><div class="info-card-value">${pokemon.raceValues.defense}</div></div>
+                        <div class="info-card"><div class="info-card-title">魔防</div><div class="info-card-value">${pokemon.raceValues.spDefense}</div></div>
+                        <div class="info-card"><div class="info-card-title">速度</div><div class="info-card-value">${pokemon.raceValues.speed}</div></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="detail-section-title">PvE配置</h3>
+                    <div class="build-card">
+                        <div class="build-card-title">${pokemon.pveBuild.personality}</div>
+                        <div class="build-item">
+                            <span class="build-label">技能：</span>
+                            <div class="skills-list">
+                                ${pokemon.pveBuild.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="build-item" style="margin-top:8px;">
+                            <span class="build-label">技巧：</span>
+                            <span class="build-value">${pokemon.pveBuild.tips}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="detail-section-title">PvP配置</h3>
+                    <div class="build-card">
+                        <div class="build-card-title">${pokemon.pvpBuild.personality}</div>
+                        <div class="build-item">
+                            <span class="build-label">技能：</span>
+                            <div class="skills-list">
+                                ${pokemon.pvpBuild.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="build-item" style="margin-top:8px;">
+                            <span class="build-label">技巧：</span>
+                            <span class="build-value">${pokemon.pvpBuild.tips}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="detail-section-title">优缺点</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-card-title">优点</div>
+                            <div class="info-card-value">${pokemon.strengths?.join('、') || '暂无'}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">缺点</div>
+                            <div class="info-card-value">${pokemon.weaknesses?.join('、') || '暂无'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+        
+        function closeDetail() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeDetail();
+            }
+        }
+    </script>
+</body>
+</html>
