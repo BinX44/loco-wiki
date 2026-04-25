@@ -1,0 +1,16 @@
+{
+  "name": "loco-wiki",
+  "version": "1.0.0",
+  "description": "洛克王国精灵百科 - 粉丝自制非官方攻略站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["洛克王国", "精灵", "攻略", "wiki"],
+  "author": "LocoWiki Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
